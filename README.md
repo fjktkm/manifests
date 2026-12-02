@@ -25,6 +25,7 @@
 | pdf2image             |                                    |
 | duel-masters-ml       |                                    |
 | Outline               | <https://outline.fjktkm.com>       |
+| OpenClaw              | <https://openclaw.fjktkm.com>      |
 
 ## Scheduled operations
 
