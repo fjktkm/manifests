@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: paperclip-postgres
+spec:
+  selector:
+    app.kubernetes.io/name: paperclip-postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres
