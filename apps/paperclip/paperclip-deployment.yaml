@@ -26,6 +26,24 @@ spec:
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        - name: wait-for-postgres
+          image: postgres
+          command:
+            - sh
+            - -c
+            - until pg_isready -h paperclip-postgres -U paperclip -d paperclip; do sleep 2; done
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
       containers:
         - name: paperclip
           image: ghcr.io/paperclipai/paperclip
