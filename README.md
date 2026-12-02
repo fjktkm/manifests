@@ -27,23 +27,6 @@
 | Outline               | <https://outline.fjktkm.com>       |
 | Paperclip             | <https://paperclip.fjktkm.com>       |
 
-## Paperclip
-
-Paperclip uses the existing Cloudflare Tunnel with the public hostname
-<https://paperclip.fjktkm.com> and origin
-`http://paperclip.workloads.svc.cluster.local:3100`. The tunnel is managed in
-Cloudflare, outside this repository. Authenticated public mode requires a
-one-time bootstrap CEO invite for the first account.
-
-The `paperclip` item in the 1Password `homelab-k8s` vault supplies the database
-password and signing/encryption keys through External Secrets. Keep these values
-when rebuilding the cluster so existing sessions and encrypted Paperclip secrets
-remain usable.
-
-Paperclip uses a dedicated PostgreSQL 17 deployment and Longhorn PVCs for its
-database and `/paperclip` data. Back up both PVCs together. The application also
-creates periodic database backups under `/paperclip/instances/default/data/backups`.
-
 ## Scheduled operations
 
 | Operation                                  | Time (JST) | Schedule |
