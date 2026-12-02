@@ -31,7 +31,7 @@ spec:
           image: ghcr.io/paperclipai/paperclip
           envFrom:
             - secretRef:
-                name: paperclip
+                name: paperclip-managed
           env:
             - name: HOST
               value: 0.0.0.0

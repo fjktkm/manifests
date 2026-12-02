@@ -33,11 +33,10 @@ Paperclip is currently available only through the cluster service. From this mac
 `kubectl port-forward -n workloads service/paperclip 3100:3100` and open
 <http://localhost:3100>. Create the first account and claim the instance in the UI.
 
-The `workloads/paperclip` Kubernetes Secret supplies the database password and
-signing/encryption keys. It was created directly because 1Password CLI authorization
-timed out. Before rebuilding the cluster, save these values in the `homelab-k8s`
-vault and switch the application to an ExternalSecret. Keep the current values
-when migrating so existing sessions and encrypted Paperclip secrets remain usable.
+The `paperclip` item in the 1Password `homelab-k8s` vault supplies the database
+password and signing/encryption keys through External Secrets. Keep these values
+when rebuilding the cluster so existing sessions and encrypted Paperclip secrets
+remain usable.
 
 Paperclip uses a dedicated PostgreSQL 17 deployment and Longhorn PVCs for its
 database and `/paperclip` data. Back up both PVCs together. The application also
