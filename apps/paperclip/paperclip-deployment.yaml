@@ -62,9 +62,13 @@ spec:
             - name: PAPERCLIP_DEPLOYMENT_MODE
               value: authenticated
             - name: PAPERCLIP_DEPLOYMENT_EXPOSURE
-              value: private
+              value: public
             - name: PAPERCLIP_PUBLIC_URL
-              value: http://localhost:3100
+              value: https://paperclip.fjktkm.com
+            - name: PAPERCLIP_AUTH_PUBLIC_BASE_URL
+              value: https://paperclip.fjktkm.com
+            - name: TRUST_PROXY
+              value: "1"
           ports:
             - name: http
               containerPort: 3100
@@ -74,7 +78,7 @@ spec:
               port: http
               httpHeaders:
                 - name: Host
-                  value: localhost:3100
+                  value: paperclip.fjktkm.com
             periodSeconds: 10
             failureThreshold: 60
           readinessProbe:
@@ -83,14 +87,14 @@ spec:
               port: http
               httpHeaders:
                 - name: Host
-                  value: localhost:3100
+                  value: paperclip.fjktkm.com
           livenessProbe:
             httpGet:
               path: /api/health
               port: http
               httpHeaders:
                 - name: Host
-                  value: localhost:3100
+                  value: paperclip.fjktkm.com
             failureThreshold: 6
           resources:
             requests:

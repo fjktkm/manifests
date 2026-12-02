@@ -25,13 +25,15 @@
 | pdf2image             |                                    |
 | duel-masters-ml       |                                    |
 | Outline               | <https://outline.fjktkm.com>       |
-| Paperclip             | <http://localhost:3100> via port-forward |
+| Paperclip             | <https://paperclip.fjktkm.com>       |
 
 ## Paperclip
 
-Paperclip is currently available only through the cluster service. From this machine, run
-`kubectl port-forward -n workloads service/paperclip 3100:3100` and open
-<http://localhost:3100>. Create the first account and claim the instance in the UI.
+Paperclip uses the existing Cloudflare Tunnel with the public hostname
+<https://paperclip.fjktkm.com> and origin
+`http://paperclip.workloads.svc.cluster.local:3100`. The tunnel is managed in
+Cloudflare, outside this repository. Authenticated public mode requires a
+one-time bootstrap CEO invite for the first account.
 
 The `paperclip` item in the 1Password `homelab-k8s` vault supplies the database
 password and signing/encryption keys through External Secrets. Keep these values
