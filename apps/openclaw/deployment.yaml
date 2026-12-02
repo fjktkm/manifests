@@ -33,12 +33,15 @@ spec:
             - -c
             - |
               set -eu
+              # The volume root is root-owned and group-writable because of fsGroup,
+              # which OpenClaw rejects as its state dir. Use a private child instead.
+              mkdir -p /data/home && chmod 0700 /data/home
               # Seed-if-missing: the PVC copy owns config after first boot so edits made
               # through OpenClaw (onboard, channels add, doctor --fix, Control UI) survive
               # restarts. ConfigMap edits need an explicit reseed (see docs/install/kubernetes.md).
-              [ -f /home/node/.openclaw/openclaw.json ] || cp /config/openclaw.json /home/node/.openclaw/openclaw.json
-              mkdir -p /home/node/.openclaw/workspace
-              [ -f /home/node/.openclaw/workspace/AGENTS.md ] || cp /config/AGENTS.md /home/node/.openclaw/workspace/AGENTS.md
+              [ -f /data/home/openclaw.json ] || cp /config/openclaw.json /data/home/openclaw.json
+              mkdir -p /data/home/workspace
+              [ -f /data/home/workspace/AGENTS.md ] || cp /config/AGENTS.md /data/home/workspace/AGENTS.md
               # fsGroup leaves the root-owned emptyDir non-sticky. Mount an owned
               # sticky child at /tmp so the unsafe volume root is not an ancestor.
               mkdir -p /tmp-volume/gateway-tmp && chmod 1777 /tmp-volume/gateway-tmp || { echo "init-config: cannot prepare sticky-protected /tmp; ensure tmp-volume is writable by UID 1000" >&2; exit 1; }
@@ -54,7 +57,7 @@ spec:
               cpu: 100m
           volumeMounts:
             - name: openclaw-home
-              mountPath: /home/node/.openclaw
+              mountPath: /data
             - name: config
               mountPath: /config
             - name: tmp-volume
@@ -132,6 +135,7 @@ spec:
           volumeMounts:
             - name: openclaw-home
               mountPath: /home/node/.openclaw
+              subPath: home
             - name: tmp-volume
               mountPath: /tmp
               subPath: gateway-tmp
