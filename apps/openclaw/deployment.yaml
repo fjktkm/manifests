@@ -35,7 +35,7 @@ spec:
               set -eu
               # The volume root is root-owned and group-writable because of fsGroup,
               # which OpenClaw rejects as its state dir. Use a private child instead.
-              mkdir -p /data/home && chmod 0700 /data/home
+              mkdir -p /data/home /data/local && chmod 0700 /data/home /data/local
               # Seed-if-missing: the PVC copy owns config after first boot so edits made
               # through OpenClaw (onboard, channels add, doctor --fix, Control UI) survive
               # restarts. ConfigMap edits need an explicit reseed (see docs/install/kubernetes.md).
@@ -62,6 +62,44 @@ spec:
               mountPath: /config
             - name: tmp-volume
               mountPath: /tmp-volume
+        # The claude-cli runtime runs the official Claude Code binary, signed in
+        # with `claude auth login`. Install it once; it updates itself on the PVC.
+        - name: install-claude-code
+          image: ghcr.io/openclaw/openclaw:2026.12.1-slim
+          imagePullPolicy: IfNotPresent
+          command:
+            - bash
+            - -c
+            - |
+              set -euo pipefail
+              [ -x "$HOME/.local/bin/claude" ] || curl -fsSL https://claude.ai/install.sh | bash
+          env:
+            - name: HOME
+              value: /home/node
+            - name: CLAUDE_CONFIG_DIR
+              value: /home/node/.openclaw/claude
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 100m
+            limits:
+              memory: 1Gi
+              cpu: "1"
+          volumeMounts:
+            - name: openclaw-home
+              mountPath: /home/node/.openclaw
+              subPath: home
+            - name: openclaw-home
+              mountPath: /home/node/.local
+              subPath: local
       containers:
         - name: gateway
           # Bump this immutable versioned tag when upgrading OpenClaw.
@@ -86,6 +124,8 @@ spec:
               value: /home/node/.openclaw/.cache
             - name: NODE_ENV
               value: production
+            - name: CLAUDE_CONFIG_DIR
+              value: /home/node/.openclaw/claude
             - name: OPENCLAW_GATEWAY_TOKEN
               valueFrom:
                 secretKeyRef:
@@ -136,6 +176,9 @@ spec:
             - name: openclaw-home
               mountPath: /home/node/.openclaw
               subPath: home
+            - name: openclaw-home
+              mountPath: /home/node/.local
+              subPath: local
             - name: tmp-volume
               mountPath: /tmp
               subPath: gateway-tmp
