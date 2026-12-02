@@ -25,7 +25,6 @@
 | pdf2image             |                                    |
 | duel-masters-ml       |                                    |
 | Outline               | <https://outline.fjktkm.com>       |
-| Paperclip             | <https://paperclip.fjktkm.com>       |
 
 ## Scheduled operations
 
