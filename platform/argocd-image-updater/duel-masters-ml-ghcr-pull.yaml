@@ -4,6 +4,7 @@ metadata:
   name: duel-masters-ml-ghcr-pull
   namespace: argocd
 spec:
+  refreshInterval: 24h
   secretStoreRef:
     kind: ClusterSecretStore
     name: onepassword
