@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/fjktkm/manifests.git
     targetRevision: main
-    path: apps/pdf2image
+    path: apps/discord-pdf-preview
   destination:
     server: https://kubernetes.default.svc
     namespace: workloads

@@ -1,17 +1,17 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: pdf2image
+  name: discord-pdf-preview
 spec:
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app.kubernetes.io/name: pdf2image
+      app.kubernetes.io/name: discord-pdf-preview
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: pdf2image
+        app.kubernetes.io/name: discord-pdf-preview
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -21,13 +21,13 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: pdf2image
+        - name: discord-pdf-preview
           image: ghcr.io/fjktkm/discord-pdf-preview
           env:
             - name: TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: pdf2image
+                  name: discord-pdf-preview
                   key: token
           resources:
             requests:
