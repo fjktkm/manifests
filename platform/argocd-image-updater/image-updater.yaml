@@ -12,7 +12,7 @@ spec:
     - namePattern: pdf2image
       images:
         - alias: pdf2image
-          imageName: ghcr.io/fjktkm/pdf2image
+          imageName: ghcr.io/fjktkm/discord-pdf-preview
     - namePattern: nitech-status
       images:
         - alias: gatus

@@ -22,7 +22,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: pdf2image
-          image: ghcr.io/fjktkm/pdf2image
+          image: ghcr.io/fjktkm/discord-pdf-preview
           env:
             - name: TOKEN
               valueFrom:

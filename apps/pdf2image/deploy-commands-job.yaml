@@ -22,7 +22,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: deploy-commands
-          image: ghcr.io/fjktkm/pdf2image
+          image: ghcr.io/fjktkm/discord-pdf-preview
           command:
             - node
             - dist/deploy-commands.js
