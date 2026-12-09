@@ -9,9 +9,9 @@ spec:
     gitConfig:
       writeBackTarget: kustomization
   applicationRefs:
-    - namePattern: pdf2image
+    - namePattern: discord-pdf-preview
       images:
-        - alias: pdf2image
+        - alias: discord-pdf-preview
           imageName: ghcr.io/fjktkm/discord-pdf-preview
     - namePattern: nitech-status
       images:

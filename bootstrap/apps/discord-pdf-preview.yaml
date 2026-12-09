@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: pdf2image
+  name: discord-pdf-preview
   namespace: argocd
 spec:
   project: root

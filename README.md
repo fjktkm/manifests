@@ -22,7 +22,7 @@
 | kube-prometheus-stack | <https://grafana.fjktkm.com>       |
 | cloudflared           |                                    |
 | nitech-status         | <https://nitech-status.fjktkm.com> |
-| pdf2image             |                                    |
+| discord-pdf-preview   |                                    |
 | duel-masters-ml       |                                    |
 | Outline               | <https://outline.fjktkm.com>       |
 | OpenClaw              | <https://openclaw.fjktkm.com>      |
