@@ -6,4 +6,4 @@ resources:
   - deploy-commands-job.yaml
 images:
   - name: ghcr.io/fjktkm/discord-pdf-preview
-    newTag: 1.1.1
+    newTag: 1.2.0
