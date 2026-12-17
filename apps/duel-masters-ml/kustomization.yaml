@@ -16,6 +16,6 @@ images:
   - name: cloudflare/cloudflared
     newTag: 2026.12.1
   - name: ghcr.io/mass-ms/duel-masters-ml
-    newTag: 0.7.37
+    newTag: 0.7.38
   - name: ghcr.io/mass-ms/duel-masters-ml/dm-scanner
     newTag: 0.7.38
