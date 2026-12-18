@@ -28,10 +28,7 @@ data:
       "agents": {
         "defaults": {
           "workspace": "~/.openclaw/workspace",
-          "model": { "primary": "openai/gpt-6-astra" },
-          "models": {
-            "anthropic/claude-opus-5-5": { "agentRuntime": { "id": "claude-cli" } }
-          }
+          "model": { "primary": "openai/gpt-6-astra" }
         },
         "entries": {
           "default": {
