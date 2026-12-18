@@ -13,5 +13,4 @@ configMapGenerator:
         app: openclaw
     files:
       - openclaw.json
-      - AGENTS.md=workspace-instructions.md
       - init-config.cjs

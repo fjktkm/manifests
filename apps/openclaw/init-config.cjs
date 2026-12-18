@@ -18,11 +18,8 @@ function initialize(home, tmp, source) {
   // Keep private children under the group-writable Kubernetes volume roots.
   privateDir(home);
   privateDir(tmp);
-  const workspace = path.join(home, "workspace");
-  fs.mkdirSync(workspace, { recursive: true });
   const file = path.join(home, "openclaw.json");
   const config = JSON.parse(fs.readFileSync(path.join(source, "openclaw.json"), "utf8"));
-  const instructions = fs.readFileSync(path.join(source, "AGENTS.md"));
 
   // Git owns all settings, including deletions. OpenClaw owns migration metadata.
   if (fs.existsSync(file)) {
@@ -30,7 +27,6 @@ function initialize(home, tmp, source) {
     if (previous.meta) config.meta = previous.meta;
   }
   replace(file, JSON.stringify(config, null, 2) + "\n");
-  replace(path.join(workspace, "AGENTS.md"), instructions);
 }
 
 if (require.main === module) {
