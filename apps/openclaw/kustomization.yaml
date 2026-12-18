@@ -4,6 +4,14 @@ namespace: workloads
 resources:
   - external-secret.yaml
   - pvc.yaml
-  - configmap.yaml
   - deployment.yaml
   - service.yaml
+configMapGenerator:
+  - name: openclaw-config
+    options:
+      labels:
+        app: openclaw
+    files:
+      - openclaw.json
+      - AGENTS.md=workspace-instructions.md
+      - init-config.cjs
