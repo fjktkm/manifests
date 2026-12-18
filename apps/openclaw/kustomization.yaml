@@ -9,8 +9,8 @@ resources:
 configMapGenerator:
   - name: openclaw-config
     options:
+      disableNameSuffixHash: true
       labels:
         app: openclaw
     files:
       - openclaw.json
-      - init-config.cjs
