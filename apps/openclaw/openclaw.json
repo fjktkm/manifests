@@ -21,30 +21,18 @@
   },
   "agents": {
     "defaults": {
-      "workspace": "~/.openclaw/workspace",
       "model": {
         "primary": "openai/gpt-6-astra"
       }
     },
     "entries": {
-      "default": {
-        "name": "OpenClaw Assistant",
-        "workspace": "~/.openclaw/workspace"
-      }
+      "default": {}
     }
-  },
-  "cron": {
-    "enabled": false
   },
   "plugins": {
     "entries": {
       "codex": {
-        "enabled": true,
-        "config": {
-          "sessionCatalog": {
-            "enabled": true
-          }
-        }
+        "enabled": true
       }
     }
   }
