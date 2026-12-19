@@ -29,6 +29,9 @@ spec:
       containers:
         - name: dm-scanner
           image: ghcr.io/mass-ms/duel-masters-ml/dm-scanner
+          env:
+            - name: DM_SCAN_CPU_THREADS
+              value: "2"
           ports:
             - name: http
               containerPort: 8560
