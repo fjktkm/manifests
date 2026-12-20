@@ -13,19 +13,19 @@
 
 ## Services
 
-| Name                  | URL                                                                  |
-| --------------------- | -------------------------------------------------------------------- |
-| Argo CD               | <https://argocd.fjktkm.com>                                          |
-| Argo CD Image Updater |                                                                      |
-| External Secrets      |                                                                      |
-| Longhorn              | <https://longhorn.fjktkm.com>                                        |
-| kube-prometheus-stack | <https://grafana.fjktkm.com>                                         |
-| cloudflared           |                                                                      |
-| nitech-status         | <https://nitech-status.fjktkm.com>                                   |
-| discord-pdf-preview   | <https://discord.com/oauth2/authorize?client_id=1103559284572291162> |
-| duel-masters-ml       |                                                                      |
-| Outline               | <https://outline.fjktkm.com>                                         |
-| OpenClaw              | <https://openclaw.fjktkm.com>                                        |
+| Name                  | URL                                       |
+| --------------------- | ----------------------------------------- |
+| Argo CD               | <https://argocd.fjktkm.com>               |
+| Argo CD Image Updater |                                           |
+| External Secrets      |                                           |
+| Longhorn              | <https://longhorn.fjktkm.com>             |
+| kube-prometheus-stack | <https://grafana.fjktkm.com>              |
+| cloudflared           |                                           |
+| nitech-status         | <https://nitech-status.fjktkm.com>        |
+| discord-pdf-preview   | <https://discord-pdf-preview.fjktkm.com/> |
+| duel-masters-ml       |                                           |
+| Outline               | <https://outline.fjktkm.com>              |
+| OpenClaw              | <https://openclaw.fjktkm.com>             |
 
 ## Scheduled operations
 
